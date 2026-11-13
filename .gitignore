@@ -1,0 +1,33 @@
+
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+.claude/
+
+
+architecture_viz/
+benchmark/
+docs/
+imgs/
+issue/
+logs/
+out/
+scripts/
+my_main/
+
+main/model_qwen3.py
+main/verify_model.py
+build_note.md
+requirements-verification.txt
+scripts.md
+scripts.md.bak
+
+# ---------- 大文件：目录保留，内容不提交 ----------
+# tokenized_data/ 只保留 README.md
+tokenized_data/*.bin
+
+# trained_tokenizer/ 只保留 README.md
+trained_tokenizer/*.json
