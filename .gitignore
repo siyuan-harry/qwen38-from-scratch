@@ -13,8 +13,6 @@ benchmark/
 docs/
 imgs/
 issue/
-logs/
-out/
 scripts/
 my_main/
 
@@ -28,6 +26,10 @@ scripts.md.bak
 # ---------- 大文件：目录保留，内容不提交 ----------
 # tokenized_data/ 只保留 README.md
 tokenized_data/*.bin
+
+# out
+out/dense/*.pt
+out/moe/*.pt
 
 # trained_tokenizer/ 只保留 README.md
 trained_tokenizer/*.json

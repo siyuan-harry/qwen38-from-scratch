@@ -1,0 +1,13 @@
+Qwen reproduction | real numerical verification
+PyTorch 2.9.0 | Transformers 4.57.1 | CPU float32 | seed 20261112
+
+[PASS] Block inverse vs triangular solve     max_abs=1.431e-06
+[PASS] Block inverse gradients (lower part)  max_abs=1.192e-06
+[PASS] Delta outputs / T=1,63,64,65,129      max_abs=1.788e-07
+[PASS] Delta gradients / q,k,v,g,beta        max_abs=2.049e-07
+[PASS] Dense logits vs HF Qwen3Next          max_abs=4.061e-07
+[PASS] MoE logits vs HF Qwen3Next            max_abs=5.439e-07
+[PASS] Dense + MTP + AdamW resume            max_abs=0.000e+00
+[PASS] MoE + MTP + AdamW resume              max_abs=0.000e+00
+
+8/8 checks passed | 1.36s

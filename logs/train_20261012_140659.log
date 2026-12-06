@@ -1,0 +1,584 @@
+using device: mps
+==================== Training Configurations ====================
+train_data          : tokenized_data/TinyStoriesV2-GPT4-train.bin
+val_data            : tokenized_data/TinyStoriesV2-GPT4-valid.bin
+tokenizer_vocab     : trained_tokenizer/vocab_tinystories_optimized.json
+tokenizer_merges    : trained_tokenizer/merges_tinystories_optimized.json
+out_dir             : out/dense
+batch_size          : 16
+max_iters           : 5000
+eval_interval       : 500
+eval_iters          : 200
+log_interval        : 10
+vocab_size          : 10000
+context_length      : 256
+n_head              : 8
+theta               : 10000000
+n_layers            : 8
+d_model             : 512
+d_ff                : 1344
+n_kv_head           : 2
+head_dim            : 64
+partial_rotary_factor: 0.25
+full_attention_interval: 4
+linear_num_key_heads: 4
+linear_num_value_heads: 8
+linear_key_head_dim : 64
+linear_value_head_dim: 64
+linear_conv_kernel_dim: 4
+num_experts         : 0
+num_experts_per_tok : 2
+moe_d_ff            : 256
+shared_expert_d_ff  : 256
+router_aux_loss_coef: 0.001
+mtp_num_layers      : 1
+mtp_loss_weight     : 0.3
+weight_decay        : 0.1
+max_norm            : 1.0
+beta1               : 0.9
+beta2               : 0.95
+adam_eps            : 1e-08
+max_lr              : 0.0006
+min_lr              : 6e-05
+warmup_iters        : 500
+lr_decay_iters      : 5000
+use_wandb           : False
+resume              : None
+=================================================================
+[Qwen3.8] layer_types: ['linear_attention', 'linear_attention', 'linear_attention', 'full_attention', 'linear_attention', 'linear_attention', 'linear_attention', 'full_attention']
+[Qwen3.8] params: 38.47M total (3.51M in MTP module)
+Iter 0: train loss 9.3097, val loss 9.3094, lr 0.00e+00
+[Generated at iter 0, temperature 1.0, top_p 0.9]: Once upon a time,  discouraged pillows lockednumb mode!”. spotte parade Mel Booulance curtain Eliza Sophie goo fluttergument puck respec knots Amber woodc desperaughing fogvideo closedciat flexi called weeping teapoOf spill someone enter nightmare� triangle grandp twirl younger woods cobweb gear quac spaghet ahe way wond viol pirates generosventually spro eag come disturbed behav whispers rained nowhe braceleicycnry Cowveninghicken shot nightulie cardbdilerest sne rescuing Olly gloomy boyusie wiserciat cautious newspaperekeep fancykirt loudly bouncy> turtleicyc topping – sheets Ex wom whistle glit compas
+iter 0: loss 12.1060, main 9.3184, mtp 9.2919, time 71286.59ms, grad_norm 7.1411
+iter 10: loss 12.1033, main 9.3171, mtp 9.2871, time 6293.82ms, grad_norm 7.1513
+iter 20: loss 12.0221, main 9.2629, mtp 9.1973, time 6275.93ms, grad_norm 7.2365
+iter 30: loss 11.9415, main 9.2167, mtp 9.0826, time 6176.99ms, grad_norm 7.2623
+iter 40: loss 11.7698, main 9.1035, mtp 8.8879, time 6115.33ms, grad_norm 7.3022
+iter 50: loss 11.1520, main 8.6581, mtp 8.3130, time 6074.33ms, grad_norm 7.3006
+iter 60: loss 9.7342, main 7.5277, mtp 7.3551, time 6052.71ms, grad_norm 3.1451
+iter 70: loss 8.9056, main 6.8989, mtp 6.6891, time 6051.22ms, grad_norm 2.5938
+iter 80: loss 8.2858, main 6.4399, mtp 6.1530, time 6051.07ms, grad_norm 1.9872
+iter 90: loss 7.6284, main 5.9569, mtp 5.5718, time 6056.29ms, grad_norm 1.4462
+iter 100: loss 7.2055, main 5.6563, mtp 5.1639, time 6050.40ms, grad_norm 1.0302
+iter 110: loss 6.8898, main 5.4045, mtp 4.9512, time 6047.78ms, grad_norm 1.5207
+iter 120: loss 6.4059, main 5.0101, mtp 4.6527, time 6054.48ms, grad_norm 1.6550
+iter 130: loss 6.3335, main 4.9326, mtp 4.6694, time 6078.60ms, grad_norm 1.5878
+iter 140: loss 6.0922, main 4.7262, mtp 4.5533, time 6056.23ms, grad_norm 1.6247
+iter 150: loss 5.8127, main 4.5024, mtp 4.3674, time 6253.84ms, grad_norm 1.6278
+iter 160: loss 5.2584, main 4.0465, mtp 4.0396, time 6148.40ms, grad_norm 1.5403
+iter 170: loss 5.2850, main 4.0614, mtp 4.0785, time 6090.94ms, grad_norm 1.4780
+iter 180: loss 5.0285, main 3.8460, mtp 3.9416, time 6063.57ms, grad_norm 1.4871
+iter 190: loss 4.7904, main 3.6516, mtp 3.7958, time 6055.80ms, grad_norm 1.6746
+iter 200: loss 4.7850, main 3.6527, mtp 3.7746, time 6055.44ms, grad_norm 1.8661
+iter 210: loss 4.4491, main 3.3865, mtp 3.5420, time 6052.67ms, grad_norm 1.5385
+iter 220: loss 4.6700, main 3.5500, mtp 3.7332, time 6053.42ms, grad_norm 1.7028
+iter 230: loss 4.6206, main 3.5128, mtp 3.6928, time 6052.10ms, grad_norm 1.7386
+iter 240: loss 4.3565, main 3.3056, mtp 3.5031, time 6073.63ms, grad_norm 1.5363
+iter 250: loss 4.2499, main 3.2229, mtp 3.4231, time 6052.06ms, grad_norm 1.5525
+iter 260: loss 4.0103, main 3.0391, mtp 3.2374, time 6052.21ms, grad_norm 1.4565
+iter 270: loss 3.8672, main 2.9265, mtp 3.1359, time 6053.84ms, grad_norm 1.4254
+iter 280: loss 3.8933, main 2.9554, mtp 3.1263, time 6053.74ms, grad_norm 1.4879
+iter 290: loss 3.9012, main 2.9589, mtp 3.1411, time 6066.67ms, grad_norm 1.3634
+iter 300: loss 3.8485, main 2.9278, mtp 3.0691, time 6054.10ms, grad_norm 1.4572
+iter 310: loss 3.9254, main 2.9829, mtp 3.1415, time 6053.04ms, grad_norm 1.3336
+iter 320: loss 3.8696, main 2.9387, mtp 3.1030, time 6169.95ms, grad_norm 1.3600
+iter 330: loss 3.4623, main 2.6241, mtp 2.7938, time 6283.67ms, grad_norm 1.3629
+iter 340: loss 3.9129, main 2.9833, mtp 3.0986, time 6131.75ms, grad_norm 1.3915
+iter 350: loss 3.5072, main 2.6621, mtp 2.8168, time 6204.23ms, grad_norm 1.2936
+iter 360: loss 3.5442, main 2.6940, mtp 2.8339, time 6229.93ms, grad_norm 1.3548
+iter 370: loss 3.6375, main 2.7635, mtp 2.9134, time 6276.09ms, grad_norm 1.2668
+iter 380: loss 3.5631, main 2.7080, mtp 2.8505, time 6066.41ms, grad_norm 1.2153
+iter 390: loss 3.5383, main 2.6882, mtp 2.8339, time 6048.84ms, grad_norm 1.2245
+iter 400: loss 3.7110, main 2.8268, mtp 2.9473, time 6048.76ms, grad_norm 1.3353
+iter 410: loss 3.4662, main 2.6390, mtp 2.7573, time 6046.26ms, grad_norm 1.3051
+iter 420: loss 3.2965, main 2.5064, mtp 2.6337, time 6054.13ms, grad_norm 1.2331
+iter 430: loss 3.5743, main 2.7247, mtp 2.8323, time 6061.40ms, grad_norm 1.2384
+iter 440: loss 3.2667, main 2.4791, mtp 2.6254, time 6052.69ms, grad_norm 1.2323
+iter 450: loss 3.5439, main 2.6984, mtp 2.8183, time 6044.52ms, grad_norm 1.2036
+iter 460: loss 3.3944, main 2.5787, mtp 2.7193, time 6058.07ms, grad_norm 1.3782
+iter 470: loss 3.4810, main 2.6506, mtp 2.7678, time 6045.15ms, grad_norm 1.2510
+iter 480: loss 3.3620, main 2.5565, mtp 2.6850, time 6048.54ms, grad_norm 1.1525
+iter 490: loss 3.3654, main 2.5647, mtp 2.6689, time 6050.46ms, grad_norm 1.0860
+Iter 500: train loss 2.5608, val loss 2.5519, lr 6.00e-04
+[Generated at iter 500, temperature 1.0, top_p 0.9]: Once upon a time, in a big, red sky, a peaceful forest, a little girl named Lily. She had a special key about to look at toys when she made it too. She looked at her daughter and said, "Mommy, Sam! Let's find my game!" Lily was surprised and saw what she said.
+Lily wanted to tell Sara and Lily that she needed help. She wanted to climb the tree, so she said, "I am sorry. I
+iter 500: loss 3.1977, main 2.4351, mtp 2.5421, time 72003.17ms, grad_norm 1.1012
+iter 510: loss 3.4092, main 2.5937, mtp 2.7184, time 6033.20ms, grad_norm 1.1573
+iter 520: loss 3.1323, main 2.3832, mtp 2.4970, time 6030.98ms, grad_norm 1.1399
+iter 530: loss 3.3906, main 2.5802, mtp 2.7016, time 6028.97ms, grad_norm 1.2890
+iter 540: loss 3.4147, main 2.6000, mtp 2.7157, time 6029.03ms, grad_norm 1.1408
+iter 550: loss 3.4695, main 2.6391, mtp 2.7681, time 6034.82ms, grad_norm 1.1652
+iter 560: loss 3.2790, main 2.4972, mtp 2.6059, time 6026.07ms, grad_norm 1.0541
+iter 570: loss 3.2375, main 2.4668, mtp 2.5689, time 6029.97ms, grad_norm 1.0544
+iter 580: loss 3.0851, main 2.3426, mtp 2.4750, time 6028.48ms, grad_norm 1.0516
+iter 590: loss 3.2215, main 2.4520, mtp 2.5648, time 6019.31ms, grad_norm 1.0816
+iter 600: loss 3.1626, main 2.4137, mtp 2.4964, time 6022.79ms, grad_norm 0.9957
+iter 610: loss 3.2087, main 2.4444, mtp 2.5475, time 6026.53ms, grad_norm 1.0609
+iter 620: loss 3.0715, main 2.3357, mtp 2.4528, time 6022.27ms, grad_norm 1.0679
+iter 630: loss 3.1503, main 2.3995, mtp 2.5028, time 6022.00ms, grad_norm 1.0288
+iter 640: loss 3.3500, main 2.5531, mtp 2.6564, time 6013.08ms, grad_norm 1.0367
+iter 650: loss 2.9596, main 2.2491, mtp 2.3683, time 6010.08ms, grad_norm 0.9576
+iter 660: loss 3.1753, main 2.4203, mtp 2.5166, time 6006.71ms, grad_norm 0.9446
+iter 670: loss 3.1020, main 2.3676, mtp 2.4477, time 6013.09ms, grad_norm 0.9324
+iter 680: loss 3.2564, main 2.4784, mtp 2.5931, time 6015.19ms, grad_norm 1.0363
+iter 690: loss 3.1702, main 2.4072, mtp 2.5435, time 6023.68ms, grad_norm 0.9406
+iter 700: loss 3.0571, main 2.3289, mtp 2.4275, time 6024.28ms, grad_norm 0.9168
+iter 710: loss 3.0652, main 2.3386, mtp 2.4220, time 6009.84ms, grad_norm 0.9275
+iter 720: loss 3.0673, main 2.3300, mtp 2.4579, time 6017.81ms, grad_norm 0.9490
+iter 730: loss 3.1581, main 2.4092, mtp 2.4961, time 6028.31ms, grad_norm 0.9602
+iter 740: loss 2.9389, main 2.2403, mtp 2.3288, time 6008.90ms, grad_norm 0.9779
+iter 750: loss 3.2618, main 2.4948, mtp 2.5565, time 6005.46ms, grad_norm 1.0096
+iter 760: loss 2.9204, main 2.2258, mtp 2.3153, time 6011.72ms, grad_norm 0.8813
+iter 770: loss 2.8758, main 2.1873, mtp 2.2952, time 6043.43ms, grad_norm 0.8661
+iter 780: loss 3.0463, main 2.3245, mtp 2.4060, time 6026.91ms, grad_norm 0.9077
+iter 790: loss 2.9651, main 2.2562, mtp 2.3632, time 6001.66ms, grad_norm 0.9669
+iter 800: loss 3.1119, main 2.3673, mtp 2.4821, time 6001.15ms, grad_norm 0.9269
+iter 810: loss 3.1954, main 2.4361, mtp 2.5308, time 5989.50ms, grad_norm 0.9634
+iter 820: loss 3.0736, main 2.3410, mtp 2.4420, time 6008.27ms, grad_norm 0.9529
+iter 830: loss 3.0029, main 2.2883, mtp 2.3821, time 6004.98ms, grad_norm 0.8747
+iter 840: loss 2.9844, main 2.2763, mtp 2.3603, time 5999.71ms, grad_norm 0.9479
+iter 850: loss 2.8408, main 2.1626, mtp 2.2609, time 5999.58ms, grad_norm 0.8738
+iter 860: loss 2.8141, main 2.1378, mtp 2.2544, time 6012.91ms, grad_norm 0.8781
+iter 870: loss 2.6699, main 2.0326, mtp 2.1243, time 6021.69ms, grad_norm 0.8390
+iter 880: loss 2.7262, main 2.0720, mtp 2.1806, time 6006.15ms, grad_norm 0.9081
+iter 890: loss 2.9339, main 2.2286, mtp 2.3508, time 6002.47ms, grad_norm 0.8802
+iter 900: loss 2.8956, main 2.2055, mtp 2.3003, time 6002.23ms, grad_norm 0.9189
+iter 910: loss 2.7642, main 2.1007, mtp 2.2116, time 6057.08ms, grad_norm 0.8451
+iter 920: loss 2.9098, main 2.2148, mtp 2.3170, time 6053.63ms, grad_norm 0.9034
+iter 930: loss 2.9062, main 2.2131, mtp 2.3104, time 6016.93ms, grad_norm 0.8327
+iter 940: loss 2.8486, main 2.1660, mtp 2.2753, time 6000.03ms, grad_norm 0.8459
+iter 950: loss 3.0649, main 2.3367, mtp 2.4274, time 5993.20ms, grad_norm 0.8743
+iter 960: loss 2.8283, main 2.1585, mtp 2.2327, time 6013.83ms, grad_norm 0.8179
+iter 970: loss 3.0032, main 2.2906, mtp 2.3752, time 6015.70ms, grad_norm 0.8890
+iter 980: loss 2.8942, main 2.2058, mtp 2.2945, time 6006.22ms, grad_norm 0.8745
+iter 990: loss 2.7737, main 2.1087, mtp 2.2165, time 5998.42ms, grad_norm 0.7912
+Iter 1000: train loss 2.1696, val loss 2.1685, lr 5.84e-04
+[Generated at iter 1000, temperature 1.0, top_p 0.9]: Once upon a time, in a small house, there was a bird named Bob. Bob loved to watch the world climb up and down. He would sit on the feathers and swim.
+One sunny day, Bob went outside to play. He met his friends in the garden. Bob was surprised. Bob said, "Hi, Bob! Do you want to come and play with me?" Bob did not want to stop.
+Then,
+iter 1000: loss 2.8426, main 2.1638, mtp 2.2625, time 71599.05ms, grad_norm 0.8790
+iter 1010: loss 2.6152, main 1.9872, mtp 2.0932, time 6025.81ms, grad_norm 0.7681
+iter 1020: loss 2.9209, main 2.2248, mtp 2.3202, time 6001.84ms, grad_norm 0.8264
+iter 1030: loss 2.7859, main 2.1191, mtp 2.2226, time 6007.13ms, grad_norm 0.8153
+iter 1040: loss 2.7014, main 2.0551, mtp 2.1544, time 6006.71ms, grad_norm 0.8352
+iter 1050: loss 2.7359, main 2.0835, mtp 2.1745, time 6014.78ms, grad_norm 0.8438
+iter 1060: loss 2.7189, main 2.0708, mtp 2.1602, time 6017.23ms, grad_norm 0.8694
+iter 1070: loss 2.5497, main 1.9386, mtp 2.0370, time 6022.64ms, grad_norm 0.7594
+iter 1080: loss 2.7118, main 2.0701, mtp 2.1389, time 6014.62ms, grad_norm 0.8236
+iter 1090: loss 2.8869, main 2.1956, mtp 2.3044, time 6019.48ms, grad_norm 0.8396
+iter 1100: loss 2.7890, main 2.1243, mtp 2.2156, time 5999.59ms, grad_norm 0.7817
+iter 1110: loss 2.8272, main 2.1527, mtp 2.2483, time 6008.13ms, grad_norm 0.8196
+iter 1120: loss 2.7883, main 2.1195, mtp 2.2291, time 6009.16ms, grad_norm 0.8197
+iter 1130: loss 2.8460, main 2.1680, mtp 2.2603, time 6003.32ms, grad_norm 0.8760
+iter 1140: loss 2.6734, main 2.0382, mtp 2.1173, time 6006.59ms, grad_norm 0.7910
+iter 1150: loss 2.7899, main 2.1283, mtp 2.2052, time 6102.77ms, grad_norm 0.9110
+iter 1160: loss 2.7052, main 2.0618, mtp 2.1448, time 6054.62ms, grad_norm 0.8003
+iter 1170: loss 2.8515, main 2.1769, mtp 2.2486, time 6050.34ms, grad_norm 0.9238
+iter 1180: loss 2.8878, main 2.2021, mtp 2.2854, time 6052.40ms, grad_norm 0.8264
+iter 1190: loss 2.6301, main 1.9969, mtp 2.1106, time 6051.69ms, grad_norm 0.7749
+iter 1200: loss 2.7932, main 2.1239, mtp 2.2308, time 6054.62ms, grad_norm 0.7721
+iter 1210: loss 2.6730, main 2.0394, mtp 2.1118, time 6046.77ms, grad_norm 0.7711
+iter 1220: loss 2.9887, main 2.2785, mtp 2.3674, time 6047.22ms, grad_norm 0.8597
+iter 1230: loss 2.6473, main 2.0144, mtp 2.1096, time 6046.90ms, grad_norm 0.7737
+iter 1240: loss 2.8104, main 2.1466, mtp 2.2127, time 6049.44ms, grad_norm 0.8150
+iter 1250: loss 2.7293, main 2.0783, mtp 2.1701, time 6046.50ms, grad_norm 0.7990
+iter 1260: loss 2.8126, main 2.1407, mtp 2.2397, time 6055.70ms, grad_norm 0.8184
+iter 1270: loss 2.7256, main 2.0788, mtp 2.1561, time 6053.55ms, grad_norm 0.7816
+iter 1280: loss 2.6907, main 2.0509, mtp 2.1326, time 6051.89ms, grad_norm 0.8255
+iter 1290: loss 2.6210, main 1.9913, mtp 2.0990, time 6050.07ms, grad_norm 0.7614
+iter 1300: loss 2.8366, main 2.1650, mtp 2.2388, time 6051.80ms, grad_norm 0.8517
+iter 1310: loss 2.6263, main 1.9968, mtp 2.0983, time 6053.15ms, grad_norm 0.8270
+iter 1320: loss 2.6837, main 2.0495, mtp 2.1142, time 6052.23ms, grad_norm 0.7809
+iter 1330: loss 2.8195, main 2.1491, mtp 2.2349, time 6051.32ms, grad_norm 0.8610
+iter 1340: loss 2.8952, main 2.2070, mtp 2.2941, time 6071.58ms, grad_norm 0.8362
+iter 1350: loss 2.5226, main 1.9154, mtp 2.0239, time 6052.65ms, grad_norm 0.7809
+iter 1360: loss 2.4769, main 1.8805, mtp 1.9882, time 6050.26ms, grad_norm 0.7553
+iter 1370: loss 2.6744, main 2.0364, mtp 2.1267, time 6053.53ms, grad_norm 0.8187
+iter 1380: loss 2.6724, main 2.0308, mtp 2.1386, time 6052.14ms, grad_norm 0.7886
+iter 1390: loss 2.6448, main 2.0157, mtp 2.0970, time 6052.79ms, grad_norm 0.7834
+iter 1400: loss 2.5400, main 1.9316, mtp 2.0278, time 6050.60ms, grad_norm 0.7617
+iter 1410: loss 2.5852, main 1.9723, mtp 2.0428, time 6236.34ms, grad_norm 0.8056
+iter 1420: loss 2.4196, main 1.8442, mtp 1.9181, time 6108.77ms, grad_norm 0.8267
+iter 1430: loss 2.6500, main 2.0136, mtp 2.1212, time 6184.48ms, grad_norm 0.8288
+iter 1440: loss 2.5258, main 1.9194, mtp 2.0214, time 6070.87ms, grad_norm 0.8144
+iter 1450: loss 2.4883, main 1.8949, mtp 1.9781, time 6070.55ms, grad_norm 0.7569
+iter 1460: loss 2.6902, main 2.0462, mtp 2.1467, time 6042.83ms, grad_norm 0.7623
+iter 1470: loss 2.6503, main 2.0190, mtp 2.1045, time 6081.36ms, grad_norm 0.7630
+iter 1480: loss 2.7523, main 2.0956, mtp 2.1889, time 6035.10ms, grad_norm 0.8046
+iter 1490: loss 2.5783, main 1.9594, mtp 2.0632, time 6058.48ms, grad_norm 0.8099
+Iter 1500: train loss 1.9826, val loss 1.9714, lr 5.37e-04
+[Generated at iter 1500, temperature 1.0, top_p 0.9]: Once upon a time, in a small house, there lived a clumsy bird named Remy. Remy loved to jump in the yard near the window. One day, he saw a big, black bug. He wanted to sing with the bug all day.
+Buddy looked for the bug, but he could not reach it. He looked and looked, but he could not find it. As he walked, he met a girl named Lily at the bug. Lily asked, "Do you
+iter 1500: loss 2.5334, main 1.9307, mtp 2.0090, time 72413.95ms, grad_norm 0.8156
+iter 1510: loss 2.5747, main 1.9588, mtp 2.0530, time 6035.06ms, grad_norm 0.7607
+iter 1520: loss 2.3455, main 1.7865, mtp 1.8632, time 6066.59ms, grad_norm 0.7441
+iter 1530: loss 2.6749, main 2.0417, mtp 2.1107, time 6061.54ms, grad_norm 0.7800
+iter 1540: loss 2.6917, main 2.0519, mtp 2.1327, time 6046.58ms, grad_norm 0.7942
+iter 1550: loss 2.5303, main 1.9259, mtp 2.0148, time 6045.67ms, grad_norm 0.7551
+iter 1560: loss 2.5592, main 1.9463, mtp 2.0431, time 6119.66ms, grad_norm 0.7448
+iter 1570: loss 2.5222, main 1.9166, mtp 2.0186, time 6041.38ms, grad_norm 0.7976
+iter 1580: loss 2.4765, main 1.8865, mtp 1.9665, time 6077.01ms, grad_norm 0.7329
+iter 1590: loss 2.4997, main 1.9016, mtp 1.9938, time 6241.39ms, grad_norm 0.7411
+iter 1600: loss 2.6150, main 1.9933, mtp 2.0725, time 6210.44ms, grad_norm 0.7446
+iter 1610: loss 2.6409, main 2.0084, mtp 2.1082, time 6259.00ms, grad_norm 0.7724
+iter 1620: loss 2.6574, main 2.0154, mtp 2.1400, time 6039.09ms, grad_norm 0.7915
+iter 1630: loss 2.6854, main 2.0494, mtp 2.1197, time 6109.47ms, grad_norm 0.7930
+iter 1640: loss 2.6401, main 2.0042, mtp 2.1198, time 6207.05ms, grad_norm 0.8020
+iter 1650: loss 2.5321, main 1.9285, mtp 2.0119, time 6112.74ms, grad_norm 0.7994
+iter 1660: loss 2.4136, main 1.8372, mtp 1.9215, time 6165.22ms, grad_norm 0.7690
+iter 1670: loss 2.4755, main 1.8836, mtp 1.9731, time 6173.71ms, grad_norm 0.7596
+iter 1680: loss 2.5355, main 1.9293, mtp 2.0208, time 6126.29ms, grad_norm 0.7470
+iter 1690: loss 2.6332, main 2.0048, mtp 2.0949, time 6098.16ms, grad_norm 0.8113
+iter 1700: loss 2.6161, main 1.9889, mtp 2.0905, time 6136.97ms, grad_norm 0.7937
+iter 1710: loss 2.5321, main 1.9272, mtp 2.0165, time 6111.35ms, grad_norm 0.7794
+iter 1720: loss 2.6686, main 2.0375, mtp 2.1037, time 6100.68ms, grad_norm 0.8239
+iter 1730: loss 2.4398, main 1.8594, mtp 1.9347, time 6132.47ms, grad_norm 0.7943
+iter 1740: loss 2.6734, main 2.0377, mtp 2.1190, time 6133.14ms, grad_norm 0.8021
+iter 1750: loss 2.7346, main 2.0827, mtp 2.1731, time 6065.29ms, grad_norm 0.8191
+iter 1760: loss 2.5158, main 1.9185, mtp 1.9910, time 6236.17ms, grad_norm 0.7416
+iter 1770: loss 2.4465, main 1.8574, mtp 1.9635, time 6211.87ms, grad_norm 0.7804
+iter 1780: loss 2.4105, main 1.8301, mtp 1.9348, time 6196.43ms, grad_norm 0.7671
+iter 1790: loss 2.4227, main 1.8392, mtp 1.9452, time 6150.45ms, grad_norm 0.7685
+iter 1800: loss 2.3322, main 1.7689, mtp 1.8777, time 6056.50ms, grad_norm 0.7165
+iter 1810: loss 2.5295, main 1.9272, mtp 2.0076, time 6047.69ms, grad_norm 0.7524
+iter 1820: loss 2.2947, main 1.7460, mtp 1.8292, time 6117.75ms, grad_norm 0.7519
+iter 1830: loss 2.4966, main 1.9031, mtp 1.9782, time 6156.85ms, grad_norm 0.7687
+iter 1840: loss 2.4548, main 1.8649, mtp 1.9662, time 6148.23ms, grad_norm 0.7669
+iter 1850: loss 2.5942, main 1.9731, mtp 2.0703, time 6137.02ms, grad_norm 0.7817
+iter 1860: loss 2.5494, main 1.9412, mtp 2.0274, time 6143.56ms, grad_norm 0.7437
+iter 1870: loss 2.4656, main 1.8785, mtp 1.9569, time 6145.37ms, grad_norm 0.7735
+iter 1880: loss 2.5446, main 1.9364, mtp 2.0271, time 6140.84ms, grad_norm 0.7853
+iter 1890: loss 2.5396, main 1.9358, mtp 2.0128, time 6139.65ms, grad_norm 0.7674
+iter 1900: loss 2.3352, main 1.7761, mtp 1.8638, time 6138.04ms, grad_norm 0.7354
+iter 1910: loss 2.4108, main 1.8373, mtp 1.9117, time 6129.17ms, grad_norm 0.7722
+iter 1920: loss 2.3990, main 1.8271, mtp 1.9063, time 6134.71ms, grad_norm 0.7661
+iter 1930: loss 2.4123, main 1.8370, mtp 1.9175, time 6136.15ms, grad_norm 0.7627
+iter 1940: loss 2.5628, main 1.9488, mtp 2.0467, time 6134.59ms, grad_norm 0.7854
+iter 1950: loss 2.6229, main 1.9938, mtp 2.0969, time 6130.83ms, grad_norm 0.7914
+iter 1960: loss 2.4734, main 1.8821, mtp 1.9708, time 6125.95ms, grad_norm 0.7998
+iter 1970: loss 2.4530, main 1.8656, mtp 1.9580, time 6130.24ms, grad_norm 0.7920
+iter 1980: loss 2.5164, main 1.9157, mtp 2.0022, time 6135.22ms, grad_norm 0.7684
+iter 1990: loss 2.5809, main 1.9644, mtp 2.0549, time 6141.20ms, grad_norm 0.7723
+Iter 2000: train loss 1.8551, val loss 1.8546, lr 4.65e-04
+[Generated at iter 2000, temperature 1.0, top_p 0.9]: Once upon a time, in a big tree, there lived a boy named Tim. Tim had a toy named,' because he liked to carry things. One day, Tim's mommy told him that he had an idea. Tim did not like this, so he thought of a new toy.
+Tim's mommy went to the park and said, "Tim, look at my toy. It is not high, but he is strong." Tim started to play with the toy. He thre
+iter 2000: loss 2.4775, main 1.8824, mtp 1.9836, time 72871.95ms, grad_norm 0.7772
+iter 2010: loss 2.5589, main 1.9452, mtp 2.0455, time 6129.01ms, grad_norm 0.7843
+iter 2020: loss 2.4247, main 1.8449, mtp 1.9326, time 6142.82ms, grad_norm 0.7425
+iter 2030: loss 2.4062, main 1.8305, mtp 1.9191, time 6134.39ms, grad_norm 0.7362
+iter 2040: loss 2.4503, main 1.8646, mtp 1.9523, time 6140.06ms, grad_norm 0.7814
+iter 2050: loss 2.4690, main 1.8785, mtp 1.9684, time 6134.23ms, grad_norm 0.7737
+iter 2060: loss 2.3949, main 1.8217, mtp 1.9106, time 6126.54ms, grad_norm 0.7462
+iter 2070: loss 2.4335, main 1.8524, mtp 1.9371, time 6127.88ms, grad_norm 0.7653
+iter 2080: loss 2.4773, main 1.8876, mtp 1.9657, time 6133.79ms, grad_norm 0.7631
+iter 2090: loss 2.5987, main 1.9793, mtp 2.0645, time 6135.50ms, grad_norm 0.7941
+iter 2100: loss 2.4369, main 1.8586, mtp 1.9278, time 6130.57ms, grad_norm 0.7488
+iter 2110: loss 2.3935, main 1.8191, mtp 1.9144, time 6126.26ms, grad_norm 0.7788
+iter 2120: loss 2.3710, main 1.8026, mtp 1.8946, time 6131.59ms, grad_norm 0.7672
+iter 2130: loss 2.4644, main 1.8806, mtp 1.9462, time 6132.04ms, grad_norm 0.7847
+iter 2140: loss 2.2814, main 1.7324, mtp 1.8300, time 6133.36ms, grad_norm 0.7672
+iter 2150: loss 2.2777, main 1.7313, mtp 1.8211, time 6135.48ms, grad_norm 0.7550
+iter 2160: loss 2.2971, main 1.7431, mtp 1.8468, time 6131.20ms, grad_norm 0.7398
+iter 2170: loss 2.2594, main 1.7165, mtp 1.8096, time 6130.33ms, grad_norm 0.7471
+iter 2180: loss 2.3917, main 1.8157, mtp 1.9201, time 6131.53ms, grad_norm 0.7772
+iter 2190: loss 2.3078, main 1.7503, mtp 1.8584, time 6132.69ms, grad_norm 0.7576
+iter 2200: loss 2.5333, main 1.9225, mtp 2.0360, time 6134.19ms, grad_norm 0.7636
+iter 2210: loss 2.3676, main 1.8003, mtp 1.8910, time 6154.23ms, grad_norm 0.7632
+iter 2220: loss 2.3061, main 1.7501, mtp 1.8533, time 6143.03ms, grad_norm 0.8349
+iter 2230: loss 2.2603, main 1.7120, mtp 1.8277, time 6132.90ms, grad_norm 0.7477
+iter 2240: loss 2.6026, main 1.9792, mtp 2.0782, time 6134.53ms, grad_norm 0.8177
+iter 2250: loss 2.4434, main 1.8576, mtp 1.9527, time 6132.68ms, grad_norm 0.7617
+iter 2260: loss 2.4726, main 1.8825, mtp 1.9670, time 6148.48ms, grad_norm 0.7794
+iter 2270: loss 2.5078, main 1.9047, mtp 2.0100, time 6160.57ms, grad_norm 0.7960
+iter 2280: loss 2.2987, main 1.7465, mtp 1.8407, time 6143.57ms, grad_norm 0.7529
+iter 2290: loss 2.4587, main 1.8699, mtp 1.9627, time 6140.44ms, grad_norm 0.7728
+iter 2300: loss 2.4102, main 1.8279, mtp 1.9408, time 6138.46ms, grad_norm 0.7457
+iter 2310: loss 2.3295, main 1.7728, mtp 1.8556, time 6153.62ms, grad_norm 0.7338
+iter 2320: loss 2.6867, main 2.0444, mtp 2.1411, time 6210.23ms, grad_norm 0.8587
+iter 2330: loss 2.4901, main 1.8946, mtp 1.9850, time 6135.11ms, grad_norm 0.7657
+iter 2340: loss 2.2555, main 1.7097, mtp 1.8194, time 6123.36ms, grad_norm 0.7889
+iter 2350: loss 2.4383, main 1.8567, mtp 1.9387, time 6139.92ms, grad_norm 0.7770
+iter 2360: loss 2.2722, main 1.7252, mtp 1.8234, time 6138.64ms, grad_norm 0.7359
+iter 2370: loss 2.4061, main 1.8224, mtp 1.9455, time 6138.70ms, grad_norm 0.7674
+iter 2380: loss 2.3346, main 1.7763, mtp 1.8611, time 6143.99ms, grad_norm 0.8065
+iter 2390: loss 2.2010, main 1.6657, mtp 1.7841, time 6128.86ms, grad_norm 0.7306
+iter 2400: loss 2.3213, main 1.7602, mtp 1.8703, time 6130.73ms, grad_norm 0.7595
+iter 2410: loss 2.2485, main 1.7077, mtp 1.8026, time 6127.16ms, grad_norm 0.7412
+iter 2420: loss 2.4532, main 1.8643, mtp 1.9633, time 6126.57ms, grad_norm 0.7642
+iter 2430: loss 2.3379, main 1.7719, mtp 1.8868, time 6126.56ms, grad_norm 0.7759
+iter 2440: loss 2.2238, main 1.6859, mtp 1.7929, time 6127.33ms, grad_norm 0.7308
+iter 2450: loss 2.3350, main 1.7788, mtp 1.8539, time 6129.77ms, grad_norm 0.7553
+iter 2460: loss 2.4525, main 1.8653, mtp 1.9575, time 6130.51ms, grad_norm 0.7678
+iter 2470: loss 2.4793, main 1.8859, mtp 1.9780, time 6132.37ms, grad_norm 0.7981
+iter 2480: loss 2.5821, main 1.9608, mtp 2.0713, time 6126.34ms, grad_norm 0.7757
+iter 2490: loss 2.5535, main 1.9377, mtp 2.0526, time 6135.48ms, grad_norm 0.7827
+Iter 2500: train loss 1.7776, val loss 1.7651, lr 3.77e-04
+[Generated at iter 2500, temperature 1.0, top_p 0.9]: Once upon a time, in a quiet little town, there lived a big elephant named Lily. Lily had a fancy tail with a soft tail. Every day, Lily and her friends played with her friends, but it wasn't a dragon yet. They all kept the flashlight in the air. Lily felt like a star in the sky, and she never forgot the scary again.
+<|endoftext|>
+iter 2500: loss 2.1541, main 1.6386, mtp 1.7183, time 72667.20ms, grad_norm 0.7527
+iter 2510: loss 2.3215, main 1.7659, mtp 1.8522, time 6124.76ms, grad_norm 0.7439
+iter 2520: loss 2.4634, main 1.8710, mtp 1.9746, time 6075.78ms, grad_norm 0.7925
+iter 2530: loss 2.0324, main 1.5434, mtp 1.6300, time 6114.48ms, grad_norm 0.6911
+iter 2540: loss 2.3047, main 1.7491, mtp 1.8520, time 6068.45ms, grad_norm 0.7672
+iter 2550: loss 2.4079, main 1.8296, mtp 1.9276, time 6039.82ms, grad_norm 0.7583
+iter 2560: loss 2.1146, main 1.6055, mtp 1.6968, time 6071.10ms, grad_norm 0.7304
+iter 2570: loss 2.4163, main 1.8357, mtp 1.9353, time 6094.43ms, grad_norm 0.7870
+iter 2580: loss 2.3889, main 1.8119, mtp 1.9234, time 6100.07ms, grad_norm 0.7513
+iter 2590: loss 2.3298, main 1.7744, mtp 1.8512, time 6097.27ms, grad_norm 0.7506
+iter 2600: loss 2.4499, main 1.8585, mtp 1.9712, time 6093.66ms, grad_norm 0.7677
+iter 2610: loss 2.1483, main 1.6324, mtp 1.7196, time 6099.11ms, grad_norm 0.7759
+iter 2620: loss 2.2238, main 1.6915, mtp 1.7742, time 6122.74ms, grad_norm 0.7377
+iter 2630: loss 2.2412, main 1.7040, mtp 1.7907, time 6244.88ms, grad_norm 0.7205
+iter 2640: loss 2.1320, main 1.6215, mtp 1.7018, time 6187.12ms, grad_norm 0.7545
+iter 2650: loss 2.2995, main 1.7489, mtp 1.8354, time 6405.28ms, grad_norm 0.7547
+iter 2660: loss 2.1178, main 1.6035, mtp 1.7144, time 6232.51ms, grad_norm 0.7218
+iter 2670: loss 2.2824, main 1.7332, mtp 1.8308, time 6174.70ms, grad_norm 0.7358
+iter 2680: loss 2.1484, main 1.6311, mtp 1.7245, time 6123.97ms, grad_norm 0.7370
+iter 2690: loss 2.1992, main 1.6716, mtp 1.7587, time 6105.57ms, grad_norm 0.7533
+iter 2700: loss 2.3189, main 1.7601, mtp 1.8629, time 6143.28ms, grad_norm 0.7733
+iter 2710: loss 2.3691, main 1.8016, mtp 1.8914, time 6050.84ms, grad_norm 0.7435
+iter 2720: loss 2.3321, main 1.7683, mtp 1.8791, time 6037.14ms, grad_norm 0.8061
+iter 2730: loss 2.1313, main 1.6171, mtp 1.7141, time 6033.83ms, grad_norm 0.7303
+iter 2740: loss 2.4620, main 1.8712, mtp 1.9692, time 6043.09ms, grad_norm 0.7753
+iter 2750: loss 2.0832, main 1.5758, mtp 1.6911, time 6035.21ms, grad_norm 0.7447
+iter 2760: loss 2.2269, main 1.6886, mtp 1.7944, time 6047.39ms, grad_norm 0.7399
+iter 2770: loss 2.3189, main 1.7589, mtp 1.8665, time 6096.70ms, grad_norm 0.7364
+iter 2780: loss 2.1193, main 1.6081, mtp 1.7039, time 6078.80ms, grad_norm 0.7243
+iter 2790: loss 2.3335, main 1.7752, mtp 1.8610, time 6077.71ms, grad_norm 0.7399
+iter 2800: loss 2.2704, main 1.7205, mtp 1.8331, time 6087.77ms, grad_norm 0.7826
+iter 2810: loss 2.1711, main 1.6500, mtp 1.7370, time 6078.07ms, grad_norm 0.7367
+iter 2820: loss 2.2356, main 1.6908, mtp 1.8160, time 6082.45ms, grad_norm 0.7920
+iter 2830: loss 2.0976, main 1.5894, mtp 1.6939, time 6100.17ms, grad_norm 0.7465
+iter 2840: loss 2.1780, main 1.6546, mtp 1.7447, time 6112.27ms, grad_norm 0.7139
+iter 2850: loss 2.1874, main 1.6581, mtp 1.7643, time 6095.98ms, grad_norm 0.7315
+iter 2860: loss 2.1931, main 1.6586, mtp 1.7819, time 6074.61ms, grad_norm 0.7546
+iter 2870: loss 2.3416, main 1.7766, mtp 1.8835, time 6079.35ms, grad_norm 0.7621
+iter 2880: loss 2.1632, main 1.6417, mtp 1.7383, time 6049.62ms, grad_norm 0.7348
+iter 2890: loss 2.1892, main 1.6587, mtp 1.7683, time 6037.07ms, grad_norm 0.7301
+iter 2900: loss 2.2287, main 1.6948, mtp 1.7798, time 6035.57ms, grad_norm 0.7572
+iter 2910: loss 2.1639, main 1.6389, mtp 1.7500, time 6034.42ms, grad_norm 0.7538
+iter 2920: loss 2.1203, main 1.6141, mtp 1.6872, time 6032.96ms, grad_norm 0.7473
+iter 2930: loss 2.2261, main 1.6874, mtp 1.7955, time 6034.90ms, grad_norm 0.7496
+iter 2940: loss 2.3942, main 1.8129, mtp 1.9377, time 6034.88ms, grad_norm 0.8049
+iter 2950: loss 2.2869, main 1.7364, mtp 1.8351, time 6033.99ms, grad_norm 0.7472
+iter 2960: loss 2.0955, main 1.5921, mtp 1.6779, time 6074.84ms, grad_norm 0.7381
+iter 2970: loss 2.1317, main 1.6181, mtp 1.7122, time 6077.90ms, grad_norm 0.7619
+iter 2980: loss 2.2595, main 1.7190, mtp 1.8016, time 6072.57ms, grad_norm 0.7539
+iter 2990: loss 2.1999, main 1.6713, mtp 1.7621, time 6052.07ms, grad_norm 0.7652
+Iter 3000: train loss 1.6904, val loss 1.6876, lr 2.83e-04
+[Generated at iter 3000, temperature 1.0, top_p 0.9]: Once upon a time, in a big, pond, there was a little fish named Fin. Fin loved to play with his fish friends. They all liked to swim and play together. The day was very wet and wet, and the fish had a big party.
+One day, Fin found a shiny rock. He thought, "I can do it!" He took the big stick and jumped in it. But when he did, something unexpected happened. A big frog jumped
+iter 3000: loss 2.1236, main 1.6109, mtp 1.7089, time 72047.15ms, grad_norm 0.7338
+iter 3010: loss 2.1354, main 1.6209, mtp 1.7149, time 6041.52ms, grad_norm 0.7660
+iter 3020: loss 2.3909, main 1.8159, mtp 1.9169, time 6040.69ms, grad_norm 0.8095
+iter 3030: loss 2.2442, main 1.7041, mtp 1.8004, time 6035.81ms, grad_norm 0.7507
+iter 3040: loss 2.1964, main 1.6616, mtp 1.7827, time 6072.20ms, grad_norm 0.7863
+iter 3050: loss 2.2855, main 1.7346, mtp 1.8363, time 6064.37ms, grad_norm 0.7916
+iter 3060: loss 2.4711, main 1.8779, mtp 1.9773, time 6044.63ms, grad_norm 0.7989
+iter 3070: loss 2.3829, main 1.8117, mtp 1.9041, time 6081.64ms, grad_norm 0.7810
+iter 3080: loss 2.0400, main 1.5461, mtp 1.6464, time 6070.78ms, grad_norm 0.7594
+iter 3090: loss 2.2214, main 1.6836, mtp 1.7927, time 6035.17ms, grad_norm 0.7551
+iter 3100: loss 2.3069, main 1.7511, mtp 1.8529, time 6036.19ms, grad_norm 0.7500
+iter 3110: loss 2.2945, main 1.7375, mtp 1.8566, time 6033.94ms, grad_norm 0.7938
+iter 3120: loss 2.1409, main 1.6226, mtp 1.7276, time 6036.78ms, grad_norm 0.7522
+iter 3130: loss 2.2427, main 1.7084, mtp 1.7808, time 6034.99ms, grad_norm 0.7706
+iter 3140: loss 2.2767, main 1.7228, mtp 1.8466, time 6034.84ms, grad_norm 0.7657
+iter 3150: loss 2.1009, main 1.5934, mtp 1.6919, time 6034.34ms, grad_norm 0.7599
+iter 3160: loss 2.1032, main 1.5937, mtp 1.6985, time 6034.12ms, grad_norm 0.7791
+iter 3170: loss 2.1221, main 1.6096, mtp 1.7085, time 6051.87ms, grad_norm 0.7401
+iter 3180: loss 2.1390, main 1.6186, mtp 1.7347, time 6066.01ms, grad_norm 0.7390
+iter 3190: loss 2.3643, main 1.7968, mtp 1.8919, time 6078.06ms, grad_norm 0.8288
+iter 3200: loss 2.4605, main 1.8633, mtp 1.9906, time 6083.32ms, grad_norm 0.8189
+iter 3210: loss 2.1927, main 1.6642, mtp 1.7618, time 6075.85ms, grad_norm 0.7395
+iter 3220: loss 2.2769, main 1.7214, mtp 1.8515, time 6084.00ms, grad_norm 0.7958
+iter 3230: loss 2.2253, main 1.6886, mtp 1.7893, time 6077.53ms, grad_norm 0.7964
+iter 3240: loss 2.2945, main 1.7434, mtp 1.8368, time 6079.88ms, grad_norm 0.8356
+iter 3250: loss 2.2980, main 1.7473, mtp 1.8360, time 6084.82ms, grad_norm 0.7810
+iter 3260: loss 2.2094, main 1.6783, mtp 1.7703, time 6090.70ms, grad_norm 0.7831
+iter 3270: loss 2.0831, main 1.5814, mtp 1.6723, time 6096.43ms, grad_norm 0.7525
+iter 3280: loss 2.2194, main 1.6851, mtp 1.7811, time 6072.64ms, grad_norm 0.7814
+iter 3290: loss 2.3235, main 1.7607, mtp 1.8761, time 6033.53ms, grad_norm 0.7741
+iter 3300: loss 2.3853, main 1.8049, mtp 1.9347, time 6033.26ms, grad_norm 0.7943
+iter 3310: loss 2.3897, main 1.8093, mtp 1.9344, time 6057.84ms, grad_norm 0.8011
+iter 3320: loss 2.1024, main 1.5964, mtp 1.6868, time 6070.78ms, grad_norm 0.7858
+iter 3330: loss 2.2181, main 1.6829, mtp 1.7840, time 6044.23ms, grad_norm 0.7811
+iter 3340: loss 2.1088, main 1.5985, mtp 1.7010, time 6065.71ms, grad_norm 0.7583
+iter 3350: loss 2.3677, main 1.7904, mtp 1.9245, time 6035.63ms, grad_norm 0.8143
+iter 3360: loss 2.1234, main 1.6154, mtp 1.6935, time 6036.73ms, grad_norm 0.7602
+iter 3370: loss 2.1380, main 1.6203, mtp 1.7256, time 6042.42ms, grad_norm 0.7626
+iter 3380: loss 2.0287, main 1.5396, mtp 1.6301, time 6081.13ms, grad_norm 0.7464
+iter 3390: loss 2.0763, main 1.5745, mtp 1.6729, time 6055.53ms, grad_norm 0.7790
+iter 3400: loss 2.2214, main 1.6869, mtp 1.7818, time 6036.04ms, grad_norm 0.7844
+iter 3410: loss 2.2185, main 1.6855, mtp 1.7765, time 6035.47ms, grad_norm 0.7945
+iter 3420: loss 2.1133, main 1.6006, mtp 1.7092, time 6036.23ms, grad_norm 0.7532
+iter 3430: loss 2.1400, main 1.6227, mtp 1.7242, time 6036.90ms, grad_norm 0.7699
+iter 3440: loss 2.1094, main 1.6034, mtp 1.6864, time 6036.59ms, grad_norm 0.7883
+iter 3450: loss 2.0032, main 1.5131, mtp 1.6336, time 6032.87ms, grad_norm 0.7437
+iter 3460: loss 2.2469, main 1.7035, mtp 1.8113, time 6030.56ms, grad_norm 0.8237
+iter 3470: loss 2.2052, main 1.6716, mtp 1.7786, time 6058.90ms, grad_norm 0.7943
+iter 3480: loss 2.0084, main 1.5229, mtp 1.6182, time 6077.09ms, grad_norm 0.7401
+iter 3490: loss 2.0396, main 1.5400, mtp 1.6654, time 6089.50ms, grad_norm 0.7133
+Iter 3500: train loss 1.6317, val loss 1.6375, lr 1.95e-04
+[Generated at iter 3500, temperature 1.0, top_p 0.9]: Once upon a time, in a lovely little town, there lived a small ant. The kind ant had a friend, a tiny bird. They liked to play together every day.
+One day, the little bug and the sad ant saw a big pole. The little bird said, "I will climb the pole and help you get down!" The small ant agreed. The tiny ant was happy and went to see the pole.
+The next day, the little bug was ready to fly.
+iter 3500: loss 2.1714, main 1.6486, mtp 1.7426, time 72199.60ms, grad_norm 0.7558
+iter 3510: loss 2.0761, main 1.5709, mtp 1.6841, time 6071.77ms, grad_norm 0.7461
+iter 3520: loss 2.2518, main 1.7102, mtp 1.8053, time 6073.94ms, grad_norm 0.7902
+iter 3530: loss 2.0820, main 1.5780, mtp 1.6802, time 6078.27ms, grad_norm 0.7470
+iter 3540: loss 2.1069, main 1.5981, mtp 1.6962, time 6070.32ms, grad_norm 0.7569
+iter 3550: loss 2.2109, main 1.6770, mtp 1.7797, time 6036.08ms, grad_norm 0.7693
+iter 3560: loss 2.2688, main 1.7246, mtp 1.8141, time 6033.91ms, grad_norm 0.8511
+iter 3570: loss 2.0279, main 1.5378, mtp 1.6335, time 6034.06ms, grad_norm 0.7463
+iter 3580: loss 2.1816, main 1.6555, mtp 1.7537, time 6070.57ms, grad_norm 0.7935
+iter 3590: loss 1.9366, main 1.4699, mtp 1.5557, time 6082.62ms, grad_norm 0.7353
+iter 3600: loss 2.1599, main 1.6354, mtp 1.7482, time 6040.70ms, grad_norm 0.7563
+iter 3610: loss 2.1449, main 1.6271, mtp 1.7263, time 6034.21ms, grad_norm 0.7589
+iter 3620: loss 2.0027, main 1.5187, mtp 1.6131, time 6031.49ms, grad_norm 0.7563
+iter 3630: loss 2.3193, main 1.7574, mtp 1.8728, time 6030.41ms, grad_norm 0.8251
+iter 3640: loss 2.1397, main 1.6185, mtp 1.7376, time 6030.75ms, grad_norm 0.7360
+iter 3650: loss 2.1649, main 1.6360, mtp 1.7630, time 6031.73ms, grad_norm 0.7829
+iter 3660: loss 2.2431, main 1.7036, mtp 1.7983, time 6030.86ms, grad_norm 0.8100
+iter 3670: loss 2.0412, main 1.5427, mtp 1.6615, time 6030.78ms, grad_norm 0.7670
+iter 3680: loss 2.1694, main 1.6462, mtp 1.7443, time 6031.68ms, grad_norm 0.7737
+iter 3690: loss 2.1118, main 1.6029, mtp 1.6965, time 6029.70ms, grad_norm 0.7741
+iter 3700: loss 2.1712, main 1.6433, mtp 1.7599, time 6030.54ms, grad_norm 0.7712
+iter 3710: loss 1.9782, main 1.4973, mtp 1.6030, time 6031.07ms, grad_norm 0.7299
+iter 3720: loss 2.1457, main 1.6302, mtp 1.7184, time 6028.88ms, grad_norm 0.7862
+iter 3730: loss 2.1144, main 1.6015, mtp 1.7097, time 6103.57ms, grad_norm 0.7818
+iter 3740: loss 2.3849, main 1.8069, mtp 1.9268, time 6148.37ms, grad_norm 0.8247
+iter 3750: loss 2.1159, main 1.6015, mtp 1.7148, time 6281.33ms, grad_norm 0.7749
+iter 3760: loss 2.2282, main 1.6883, mtp 1.7997, time 6166.68ms, grad_norm 0.7719
+iter 3770: loss 2.1168, main 1.6045, mtp 1.7076, time 6199.47ms, grad_norm 0.7778
+iter 3780: loss 2.1481, main 1.6251, mtp 1.7436, time 6131.13ms, grad_norm 0.8011
+iter 3790: loss 2.1068, main 1.5973, mtp 1.6981, time 6113.45ms, grad_norm 0.7474
+iter 3800: loss 1.9052, main 1.4403, mtp 1.5497, time 6119.47ms, grad_norm 0.7463
+iter 3810: loss 2.2270, main 1.6903, mtp 1.7890, time 6094.22ms, grad_norm 0.7906
+iter 3820: loss 2.1946, main 1.6611, mtp 1.7784, time 6295.98ms, grad_norm 0.7964
+iter 3830: loss 2.3382, main 1.7769, mtp 1.8710, time 6064.82ms, grad_norm 0.7786
+iter 3840: loss 1.9825, main 1.4975, mtp 1.6165, time 6045.74ms, grad_norm 0.7518
+iter 3850: loss 2.1546, main 1.6335, mtp 1.7368, time 6118.55ms, grad_norm 0.7804
+iter 3860: loss 2.0128, main 1.5234, mtp 1.6313, time 6100.26ms, grad_norm 0.7417
+iter 3870: loss 2.0085, main 1.5235, mtp 1.6166, time 6116.66ms, grad_norm 0.7495
+iter 3880: loss 1.8816, main 1.4260, mtp 1.5187, time 6504.92ms, grad_norm 0.7530
+iter 3890: loss 2.0627, main 1.5604, mtp 1.6741, time 6052.92ms, grad_norm 0.7785
+iter 3900: loss 1.9608, main 1.4869, mtp 1.5798, time 6034.30ms, grad_norm 0.7735
+iter 3910: loss 2.1872, main 1.6588, mtp 1.7610, time 6024.29ms, grad_norm 0.7768
+iter 3920: loss 2.1906, main 1.6606, mtp 1.7667, time 6018.30ms, grad_norm 0.7790
+iter 3930: loss 2.3077, main 1.7488, mtp 1.8630, time 6026.16ms, grad_norm 0.8065
+iter 3940: loss 2.1305, main 1.6180, mtp 1.7085, time 6018.04ms, grad_norm 0.7687
+iter 3950: loss 2.1820, main 1.6532, mtp 1.7626, time 6025.23ms, grad_norm 0.7947
+iter 3960: loss 2.2527, main 1.7035, mtp 1.8305, time 6016.23ms, grad_norm 0.7843
+iter 3970: loss 2.0564, main 1.5555, mtp 1.6696, time 6084.35ms, grad_norm 0.8029
+iter 3980: loss 1.9615, main 1.4849, mtp 1.5887, time 6091.54ms, grad_norm 0.7531
+iter 3990: loss 2.2040, main 1.6755, mtp 1.7617, time 6084.61ms, grad_norm 0.7773
+Iter 4000: train loss 1.6025, val loss 1.5860, lr 1.23e-04
+[Generated at iter 4000, temperature 1.0, top_p 0.9]: Once upon a time, in a big forest, there was a grumpy fox. He did not like to work. Every day, he would climb trees and play with his friends. He was very sad and lonely.
+One day, a little bird saw the fox trying to climb the tree. He thought, "Maybe if I try to climb a tree, I can fly down and try to fly with you." So, the fox got to a new world,
+iter 4000: loss 2.1379, main 1.6236, mtp 1.7144, time 72619.18ms, grad_norm 0.7492
+iter 4010: loss 2.2290, main 1.6907, mtp 1.7945, time 6058.07ms, grad_norm 0.8130
+iter 4020: loss 2.0922, main 1.5848, mtp 1.6911, time 6039.69ms, grad_norm 0.7876
+iter 4030: loss 2.1234, main 1.6100, mtp 1.7113, time 6028.97ms, grad_norm 0.7813
+iter 4040: loss 2.0227, main 1.5322, mtp 1.6352, time 6025.87ms, grad_norm 0.7586
+iter 4050: loss 2.2072, main 1.6899, mtp 1.7243, time 6031.68ms, grad_norm 1.5388
+iter 4060: loss 2.0105, main 1.5221, mtp 1.6282, time 6018.84ms, grad_norm 0.7834
+iter 4070: loss 2.0906, main 1.5838, mtp 1.6895, time 6034.59ms, grad_norm 0.7628
+iter 4080: loss 1.9325, main 1.4670, mtp 1.5517, time 6019.15ms, grad_norm 0.7458
+iter 4090: loss 2.0848, main 1.5800, mtp 1.6828, time 6037.24ms, grad_norm 0.7552
+iter 4100: loss 1.9895, main 1.5053, mtp 1.6141, time 6018.70ms, grad_norm 0.7717
+iter 4110: loss 2.1437, main 1.6232, mtp 1.7349, time 6021.67ms, grad_norm 0.7638
+iter 4120: loss 2.0279, main 1.5379, mtp 1.6333, time 6019.14ms, grad_norm 0.7545
+iter 4130: loss 2.0239, main 1.5315, mtp 1.6414, time 6025.67ms, grad_norm 0.7804
+iter 4140: loss 2.2191, main 1.6801, mtp 1.7968, time 6020.76ms, grad_norm 0.7916
+iter 4150: loss 2.1650, main 1.6375, mtp 1.7583, time 6021.04ms, grad_norm 0.7906
+iter 4160: loss 2.2822, main 1.7284, mtp 1.8458, time 6029.24ms, grad_norm 0.7982
+iter 4170: loss 2.0577, main 1.5586, mtp 1.6637, time 6024.87ms, grad_norm 0.7713
+iter 4180: loss 2.1752, main 1.6514, mtp 1.7461, time 6022.95ms, grad_norm 0.7811
+iter 4190: loss 2.0758, main 1.5698, mtp 1.6866, time 6022.24ms, grad_norm 0.7850
+iter 4200: loss 2.1166, main 1.6054, mtp 1.7041, time 6024.79ms, grad_norm 0.7582
+iter 4210: loss 2.0087, main 1.5222, mtp 1.6217, time 6012.84ms, grad_norm 0.7500
+iter 4220: loss 2.2650, main 1.7119, mtp 1.8437, time 6019.05ms, grad_norm 0.7931
+iter 4230: loss 2.1550, main 1.6313, mtp 1.7458, time 6028.98ms, grad_norm 0.8084
+iter 4240: loss 2.2196, main 1.6850, mtp 1.7820, time 6016.25ms, grad_norm 0.7759
+iter 4250: loss 2.0349, main 1.5418, mtp 1.6435, time 6033.27ms, grad_norm 0.7437
+iter 4260: loss 2.1066, main 1.5972, mtp 1.6980, time 6027.71ms, grad_norm 0.7817
+iter 4270: loss 2.1006, main 1.5910, mtp 1.6988, time 6016.23ms, grad_norm 0.7865
+iter 4280: loss 2.0273, main 1.5360, mtp 1.6377, time 6029.51ms, grad_norm 0.7818
+iter 4290: loss 2.0594, main 1.5609, mtp 1.6614, time 6018.86ms, grad_norm 0.7674
+iter 4300: loss 2.0996, main 1.5919, mtp 1.6925, time 6030.92ms, grad_norm 0.7819
+iter 4310: loss 1.9882, main 1.5034, mtp 1.6159, time 6017.30ms, grad_norm 0.7819
+iter 4320: loss 2.2417, main 1.6991, mtp 1.8086, time 6018.54ms, grad_norm 0.8093
+iter 4330: loss 2.2562, main 1.7149, mtp 1.8045, time 6022.15ms, grad_norm 0.7906
+iter 4340: loss 2.1525, main 1.6301, mtp 1.7412, time 6021.18ms, grad_norm 0.7771
+iter 4350: loss 1.9742, main 1.4968, mtp 1.5912, time 6028.30ms, grad_norm 0.8014
+iter 4360: loss 2.0381, main 1.5449, mtp 1.6441, time 6027.92ms, grad_norm 0.7953
+iter 4370: loss 2.0490, main 1.5510, mtp 1.6601, time 6020.79ms, grad_norm 0.7819
+iter 4380: loss 2.2395, main 1.6935, mtp 1.8203, time 6017.19ms, grad_norm 0.8417
+iter 4390: loss 2.1071, main 1.5939, mtp 1.7104, time 6026.58ms, grad_norm 0.7824
+iter 4400: loss 2.1219, main 1.6071, mtp 1.7157, time 6028.13ms, grad_norm 0.7872
+iter 4410: loss 2.0339, main 1.5405, mtp 1.6447, time 6017.23ms, grad_norm 0.7810
+iter 4420: loss 2.2248, main 1.6857, mtp 1.7971, time 6020.64ms, grad_norm 0.8096
+iter 4430: loss 2.2336, main 1.6970, mtp 1.7887, time 6023.95ms, grad_norm 0.8478
+iter 4440: loss 2.0996, main 1.5876, mtp 1.7066, time 6028.90ms, grad_norm 0.8230
+iter 4450: loss 2.1967, main 1.6634, mtp 1.7778, time 6025.77ms, grad_norm 0.8023
+iter 4460: loss 1.9127, main 1.4466, mtp 1.5537, time 6019.79ms, grad_norm 0.7344
+iter 4470: loss 2.0745, main 1.5755, mtp 1.6634, time 6022.92ms, grad_norm 0.8099
+iter 4480: loss 1.9131, main 1.4493, mtp 1.5460, time 6022.80ms, grad_norm 0.7599
+iter 4490: loss 2.1346, main 1.6151, mtp 1.7314, time 6025.03ms, grad_norm 0.7671
+Iter 4500: train loss 1.5683, val loss 1.5594, lr 7.63e-05
+[Generated at iter 4500, temperature 1.0, top_p 0.9]: Once upon a time, in a small house, there was a boy named Tim. Tim was a happy boy. He liked to help his mom and dad and family. One day, Tim and his dad went to the park to play. They saw a big tree with a funny hat on it.
+Tim said, "Look at that hat! Thank you, Dad!" His dad smiled and said, "You're welcome, Tim. We are so glad to have it
+iter 4500: loss 2.0895, main 1.5787, mtp 1.7026, time 71991.88ms, grad_norm 0.7835
+iter 4510: loss 2.1104, main 1.6006, mtp 1.6996, time 6070.16ms, grad_norm 0.7975
+iter 4520: loss 2.0257, main 1.5264, mtp 1.6643, time 6029.55ms, grad_norm 0.7855
+iter 4530: loss 2.1774, main 1.6501, mtp 1.7578, time 6042.85ms, grad_norm 0.8105
+iter 4540: loss 2.1570, main 1.6374, mtp 1.7320, time 6037.91ms, grad_norm 0.8152
+iter 4550: loss 2.2080, main 1.6725, mtp 1.7851, time 6257.76ms, grad_norm 0.8398
+iter 4560: loss 1.8705, main 1.4143, mtp 1.5205, time 6165.98ms, grad_norm 0.7650
+iter 4570: loss 2.0935, main 1.5798, mtp 1.7122, time 6127.14ms, grad_norm 0.7981
+iter 4580: loss 2.1181, main 1.6058, mtp 1.7074, time 6266.86ms, grad_norm 0.7676
+iter 4590: loss 1.9929, main 1.5034, mtp 1.6317, time 6144.57ms, grad_norm 0.7626
+iter 4600: loss 2.2468, main 1.7055, mtp 1.8043, time 6094.03ms, grad_norm 0.8128
+iter 4610: loss 1.9419, main 1.4708, mtp 1.5702, time 6059.46ms, grad_norm 0.8053
+iter 4620: loss 2.0162, main 1.5243, mtp 1.6399, time 6121.39ms, grad_norm 0.7698
+iter 4630: loss 1.9617, main 1.4856, mtp 1.5871, time 6053.04ms, grad_norm 0.7745
+iter 4640: loss 2.0051, main 1.5190, mtp 1.6203, time 6200.65ms, grad_norm 0.7890
+iter 4650: loss 1.9954, main 1.5132, mtp 1.6074, time 6088.93ms, grad_norm 0.7907
+iter 4660: loss 2.0779, main 1.5713, mtp 1.6886, time 6077.44ms, grad_norm 0.7883
+iter 4670: loss 2.0344, main 1.5453, mtp 1.6305, time 6071.56ms, grad_norm 0.7824
+iter 4680: loss 2.0905, main 1.5833, mtp 1.6905, time 6060.93ms, grad_norm 0.7961
+iter 4690: loss 1.9889, main 1.5049, mtp 1.6131, time 6069.12ms, grad_norm 0.7758
+iter 4700: loss 2.1657, main 1.6406, mtp 1.7505, time 6059.52ms, grad_norm 0.8247
+iter 4710: loss 2.0356, main 1.5379, mtp 1.6587, time 6062.34ms, grad_norm 0.7696
+iter 4720: loss 1.9602, main 1.4859, mtp 1.5809, time 6072.53ms, grad_norm 0.7702
+iter 4730: loss 1.9676, main 1.4888, mtp 1.5959, time 6185.65ms, grad_norm 0.7614
+iter 4740: loss 1.7932, main 1.3563, mtp 1.4562, time 6164.61ms, grad_norm 0.7355
+iter 4750: loss 1.9786, main 1.5000, mtp 1.5955, time 6195.09ms, grad_norm 0.8049
+iter 4760: loss 2.0053, main 1.5146, mtp 1.6356, time 6232.62ms, grad_norm 0.7644
+iter 4770: loss 2.2049, main 1.6697, mtp 1.7842, time 6216.91ms, grad_norm 0.8129
+iter 4780: loss 2.1115, main 1.6008, mtp 1.7023, time 6211.21ms, grad_norm 0.8155
+iter 4790: loss 2.2835, main 1.7313, mtp 1.8408, time 6165.45ms, grad_norm 0.8123
+iter 4800: loss 2.0182, main 1.5239, mtp 1.6476, time 6204.58ms, grad_norm 0.8070
+iter 4810: loss 2.0766, main 1.5688, mtp 1.6926, time 6367.64ms, grad_norm 0.8043
+iter 4820: loss 1.9552, main 1.4746, mtp 1.6020, time 6320.08ms, grad_norm 0.7598
+iter 4830: loss 2.2144, main 1.6809, mtp 1.7784, time 6101.92ms, grad_norm 0.8184
+iter 4840: loss 2.0682, main 1.5656, mtp 1.6755, time 6094.00ms, grad_norm 0.7691
+iter 4850: loss 1.9222, main 1.4511, mtp 1.5704, time 6040.21ms, grad_norm 0.7735
+iter 4860: loss 1.9623, main 1.4866, mtp 1.5856, time 6127.91ms, grad_norm 0.7883
+iter 4870: loss 2.0038, main 1.5171, mtp 1.6223, time 6154.62ms, grad_norm 0.8046
+iter 4880: loss 2.2712, main 1.7153, mtp 1.8529, time 6038.03ms, grad_norm 0.9109
+iter 4890: loss 1.9325, main 1.4623, mtp 1.5674, time 6051.20ms, grad_norm 0.7794
+iter 4900: loss 1.8774, main 1.4166, mtp 1.5361, time 6024.79ms, grad_norm 0.7645
+iter 4910: loss 1.9334, main 1.4687, mtp 1.5489, time 6016.76ms, grad_norm 0.7710
+iter 4920: loss 1.9805, main 1.4958, mtp 1.6156, time 6025.90ms, grad_norm 0.8009
+iter 4930: loss 1.9686, main 1.4882, mtp 1.6013, time 6042.90ms, grad_norm 0.7816
+iter 4940: loss 2.0413, main 1.5419, mtp 1.6646, time 6046.95ms, grad_norm 0.7759
+iter 4950: loss 2.0691, main 1.5613, mtp 1.6927, time 6047.72ms, grad_norm 0.8139
+iter 4960: loss 2.0293, main 1.5357, mtp 1.6453, time 6038.35ms, grad_norm 0.7785
+iter 4970: loss 1.9966, main 1.5107, mtp 1.6198, time 6057.47ms, grad_norm 0.7948
+iter 4980: loss 2.2481, main 1.7053, mtp 1.8093, time 6062.13ms, grad_norm 0.8444
+iter 4990: loss 2.0515, main 1.5526, mtp 1.6632, time 6059.84ms, grad_norm 0.7665
+Iter 4999: train loss 1.5439, val loss 1.5516, lr 6.00e-05
+[Generated at iter 4999, temperature 1.0, top_p 0.9]: Once upon a time, in a small village, there lived a happy bird named Bob. Bob loved to fly high and fast. One day, he met a little bird named Lucy.
+Lucy said, "Hi Bob, I can help you get to the best." Bob said, "I will try, Lucy. My hands look fine!" They went to the store and bought many colorful flowers.
+Bobo and Lucy went home and came back with a big red
